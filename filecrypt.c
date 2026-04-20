@@ -22,15 +22,11 @@ int main(int argc, char *argv[]) {
                 key = optarg;
                 break;
             default:
-                fprintf(stderr, "Usage: %s -f <file> -k <key>\n", argv[0]);
-                return 1;
+                fprintf(stderr, "Usage: Check 'help' in shell for correct flags.\n");
+            return 1;
         }
     }
 
-    if (filename == NULL || key == NULL) {
-        fprintf(stderr, "Error: Both -f <file> and -k <key> are required.\n");
-        return 1;
-    }
 
     // Open the file for reading
     FILE *fp = fopen(filename, "r");
@@ -44,8 +40,8 @@ int main(int argc, char *argv[]) {
     int key_index = 0;
 
     // Encrypt each character using a rotating key (Vigenère-style)
-    while ((c = fgetc(fp)) != EOF) {
-        putchar(encrypt((char)c, key[key_index % key_len]));
+    while ((c = fgetc(fp)) != EOF) { //read each character until EOF
+        putchar(encrypt((char)c, key[key_index % key_len])); //encrypt the character and print it, using modulo to rotate through the key
         key_index++;
     }
 
@@ -58,7 +54,7 @@ int main(int argc, char *argv[]) {
     return 0;
 }
 
-// Encrypts a character by XOR-ing with the key character (reversible)
-unsigned int encrypt(char c, char key) {
+// Encrypts a character by XOR-ing with the key character 
+unsigned int encrypt(char c, char key) {  
     return (unsigned int)((unsigned char)c ^ (unsigned char)key);
 }
